@@ -1,0 +1,36 @@
+# TPU Launcher configuration (read from the folder containing TPU_Launcher.exe).
+# Every value can be overridden on the command line; run TPU_Launcher.exe --help.
+
+# Local bridge server. Always bound to 127.0.0.1 (never exposed to the network).
+port = 8765
+
+# Which edgetpu.dll to load from libs/:
+#   "standard" -> libs/standard/edgetpu.dll  (throttled clock, cooler)
+#   "max"      -> libs/max/edgetpu.dll       (maximum clock, runs hot!)
+#   "auto"     -> standard if present, else max, else libs/edgetpu.dll
+clock_mode = "auto"
+
+# Rolling window for utilization / IPS / latency statistics.
+rolling_window_seconds = 10
+
+# How often to poll the USB bus (Windows libusb has no hotplug callbacks).
+usb_poll_interval_ms = 750
+
+# Number of consecutive missed polls before the device is declared
+# disconnected (absorbs the DFU -> runtime re-enumeration blip).
+disconnect_debounce_polls = 4
+
+# Upload firmware and keep the TPU open as soon as it is plugged in, so the
+# first inference does not pay the ~1-2 s firmware/initialization cost.
+warm_up_on_connect = true
+
+# When a Coral is plugged in with no USB driver (Device Manager code 28),
+# start the one-time driver install automatically (shows one UAC prompt per
+# session). If false, use the "Install USB driver" button instead.
+auto_install_driver = true
+
+# Maximum request body size (model uploads / tensors), in megabytes.
+max_body_mb = 256
+
+# tracing filter, e.g. "info", "debug", "tpu_launcher=debug,info"
+log_level = "info"

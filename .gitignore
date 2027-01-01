@@ -1,0 +1,41 @@
+# ---- Build output ----------------------------------------------------------
+/target/
+/dist/
+
+# ---- Runtime files fetched or built locally --------------------------------
+# (setup_runtime.cmd / build_tflite_c.cmd / the app's "Run setup" recreate these;
+#  Google's runtime and driver files are not redistributed in this repo)
+/libs/**/*.dll
+/drivers/edgetpu_runtime/
+/downloads/
+
+# ---- Logs ------------------------------------------------------------------
+/logs/
+*.log
+
+# ---- Local test material and personal files --------------------------------
+/TPU_Models/
+*.tflite
+*.rar
+*.zip
+*.docx
+/2026-*.png
+/build_tflite_c.cmd*.png
+/setup_runtime.cmd.png
+
+# ---- Secrets (none in the project - keep it that way) ----------------------
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.toml
+
+# ---- Editors / OS ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini

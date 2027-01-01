@@ -1,0 +1,14 @@
+# TPU Launcher build configuration.
+#
+# Always build a 64-bit MSVC binary and link the C runtime statically
+# (+crt-static) so TPU_Launcher.exe itself does NOT need the Visual C++
+# Redistributable. NOTE: the third-party DLLs in libs/ (edgetpu.dll,
+# tensorflowlite_c.dll) are linked dynamically against the MSVC runtime by
+# their vendors - see README.md "App-local VC++ runtime" for how we bundle
+# vcruntime140.dll / msvcp140.dll next to them.
+
+[build]
+target = "x86_64-pc-windows-msvc"
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
